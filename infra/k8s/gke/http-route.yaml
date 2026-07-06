@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: jubilant-ananya-390ee80aa8-route
+  namespace: apps-dev
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /us-east-2-backstractelb-a6214e-coll-a21fe9d6c8be4633969acaf307be0ca6
+      backendRefs:
+        - name: jubilant-ananya-390ee80aa8-srv
+          port: 80

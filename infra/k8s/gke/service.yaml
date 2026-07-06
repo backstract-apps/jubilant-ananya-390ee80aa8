@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jubilant-ananya-390ee80aa8-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: jubilant-ananya-390ee80aa8
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort
